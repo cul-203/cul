@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chúc mừng 20/10 💐</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffe6f2, #fff0f6);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Segoe UI", cursive;
+    }
+
+    .message {
+      font-size: 2rem;
+      color: #e91e63;
+      text-align: center;
+      animation: glow 3s ease-in-out infinite;
+      padding: 20px;
+    }
+
+    @keyframes glow {
+      0%, 100% { text-shadow: 0 0 10px #ff66b2, 0 0 20px #ff99cc; }
+      50% { text-shadow: 0 0 20px #ff3399, 0 0 30px #ff66cc; }
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    .flower {
+      position: absolute;
+      top: -10px;
+      font-size: 24px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🎵 Nhạc chill tự động -->
+  <audio id="bg-music" autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/08/23/audio_b7d5a71f9e.mp3?filename=soft-piano-ambient-113861.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <h1 class="message">💖 20-10 vui vẻ, luôn xinh đẹp và nhiều sức khoẻ 💖</h1>
+  </div>
+
+  <script>
+    // 🌸 Hiệu ứng hoa bay
+    const flowers = ["🌸","🌺","💮","🌷","🌻","🌼"];
+    for (let i = 0; i < 30; i++) {
+      const flower = document.createElement("div");
+      flower.classList.add("flower");
+      flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+      flower.style.left = Math.random() * 100 + "vw";
+      flower.style.animationDuration = 5 + Math.random() * 5 + "s";
+      flower.style.fontSize = 20 + Math.random() * 20 + "px";
+      document.body.appendChild(flower);
+    }
+
+    // 🎧 Thủ thuật phát nhạc tự động (nhiều trình duyệt yêu cầu tương tác)
+    const music = document.getElementById("bg-music");
+    const startMusic = () => {
+      music.play().catch(() => {});
+      document.removeEventListener("mousemove", startMusic);
+      document.removeEventListener("touchstart", startMusic);
+    };
+    document.addEventListener("mousemove", startMusic);
+    document.addEventListener("touchstart", startMusic);
+    window.onload = () => setTimeout(() => music.play().catch(() => {}), 1000);
+  </script>
+</body>
+</html>
